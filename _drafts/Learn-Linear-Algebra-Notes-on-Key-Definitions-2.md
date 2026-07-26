@@ -140,3 +140,57 @@ This is the last post for keeping my learning notes on key definitions in Learn 
   then $\dim \text{range}(T_k) = k$ and $$\|T - T_k\| = s_{k+1}$$.
 
 * **Polar Decomposition**: Suppose $T \in \mathcal{L}(V)$. Then there exists a unitary operator $S \in \mathcal{L}(V)$ such that $T = S \sqrt{T^*T}$
+
+* **Equality in the sequence of null spaces**: Suppose $T \in \mathcal{L}(V)$ and $m$ is a nonnegative integer such that 
+
+  $$null(T^m) = null(T^{m+1})$$
+
+  Then $$null(T^k) = null(T^m)$$ for every $k \ge m$
+
+  * Null spaces stop growing after a finite number of steps.
+  * $V = null(T^m) \oplus range(T^m)$
+
+* **Generalized eigenvectors**: Suppose $T \in \mathcal{L}(V)$ and $\lambda$ is an eigenvalue of $T$. A nonzero vector $v \in V$ is called a **generalized eigenvector** of $T$ corresponding to $\lambda$ if $(T - \lambda I)^k v = 0$ for some positive integer $k$.
+  * There is a basis of $V$ consisting of generalized eigenvectors of $T$, given $\mathbb{F} = \mathbb{C}$.
+  * Generalized eigenvectors corresponding to distinct eigenvalues are linearly independent.
+
+* **Nilpotent operator**: An operator $T \in \mathcal{L}(V)$ is called **nilpotent** if $T^k = 0$ for some positive integer $k$.
+  * If $T$ is nilpotent, then $0$ is the only eigenvalue of $T$.
+  * The minimal polynomial of a nilpotent operator is $z^m$ for some positive integer $m$.
+
+* **Generalized eigenspace**: Suppose $T \in \mathcal{L}(V)$ and $\lambda$ is an eigenvalue of $T$. The **generalized eigenspace** of $T$ corresponding to $\lambda$ is defined by
+
+  $$G(\lambda, T) = \{v \in V : (T - \lambda I)^k v = 0 \text{ for some positive integer } k\}$$
+
+  Thus $$G(\lambda, T)$$ is the set of all generalized eigenvectors corresponding to $\lambda$, together with the zero vector.
+
+  * $G(\lambda, T) = null((T - \lambda I)^{\dim V})$
+  * $$G(\lambda, T)$$ is invariant under $T$
+  * $$(T - \lambda I)\|_{G(\lambda, T)}$$ is nilpotent
+  * $V = G(\lambda_1, T) \oplus \cdots \oplus G(\lambda_m, T)$
+
+* **Multiplicity**: Suppose $T \in \mathcal{L}(V)$. The multiplicity of an eigenvalue $\lambda$ of $T$ is defined to be the dimension of the generalized eigenspace $G(\lambda, T)$.
+  * Algebraic multiplicity of $\lambda = \dim null(T - \lambda I)^{\dim V} = \dim G(\lambda, T)$
+  * Geometric multiplicity of $\lambda = \dim null(T - \lambda I) = \dim E(\lambda, T)$
+
+* **Characteristic polynomial**: Suppose $T \in \mathcal{L}(V)$. Let $\lambda_1, \ldots, \lambda_m$ denote the distinct eigenvalues of $T$, with multiplicities $d_1, \ldots, d_m$. The polynomial
+
+  $$(z - \lambda_1)^{d_1} \cdots (z - \lambda_m)^{d_m}$$
+
+  is called the **characteristic polynomial** of $T$.
+
+* **Cayley-Hamilton Theorem**: Suppose $T \in \mathcal{L}(V)$ and $q$ is the characteristic polynomial of $T$. Then $q(T) = 0$.
+
+* **Multiplicity of an eigenvalue equals number of times on the diagonal**: Suppose $T \in \mathcal{L}(V)$ and $\lambda$ is an eigenvalue of $T$. Then the multiplicity of $\lambda$ equals the number of times $\lambda$ appears on the diagonal of any upper-triangular matrix representing $T$.
+
+* **Square roots of operators**
+  * Suppose $T \in \mathcal{L}(V)$ is nilpotent. Then $I + T$ has a square root.
+  * Suppose $V$ is a complex vector space and $T \in \mathcal{L}(V)$ is invertible. Then $T$ has a square root.
+
+* **Jordan Form**: Suppose $V$ is a complex vector space and $T \in \mathcal{L}(V)$. Then there exists a basis of $V$ with respect to which the matrix of $T$ has the form
+
+  $$\begin{pmatrix} J_1 & 0 & \cdots & 0 \\ 0 & J_2 & \cdots & 0 \\ \vdots & \vdots & \ddots & \vdots \\ 0 & 0 & \cdots & J_m \end{pmatrix}$$
+
+  where each $J_k$ is a Jordan block
+
+  $$J_k = \begin{pmatrix} \lambda_k & 1 & 0 & \cdots & 0 \\ 0 & \lambda_k & 1 & \cdots & 0 \\ \vdots & \vdots & \vdots & \ddots & 1 \\ 0 & 0 & 0 & \cdots & \lambda_k \end{pmatrix}$$
