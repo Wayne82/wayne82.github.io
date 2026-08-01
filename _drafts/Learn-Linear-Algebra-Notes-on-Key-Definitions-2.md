@@ -141,7 +141,7 @@ This is the last post for keeping my learning notes on key definitions in Learn 
 
 * **Polar Decomposition**: Suppose $T \in \mathcal{L}(V)$. Then there exists a unitary operator $S \in \mathcal{L}(V)$ such that $T = S \sqrt{T^*T}$
 
-* **Equality in the sequence of null spaces**: Suppose $T \in \mathcal{L}(V)$ and $m$ is a nonnegative integer such that 
+* **Equality in the sequence of null spaces**: Suppose $T \in \mathcal{L}(V)$ and $m$ is a nonnegative integer such that
 
   $$null(T^m) = null(T^{m+1})$$
 
@@ -194,3 +194,20 @@ This is the last post for keeping my learning notes on key definitions in Learn 
   where each $J_k$ is a Jordan block
 
   $$J_k = \begin{pmatrix} \lambda_k & 1 & 0 & \cdots & 0 \\ 0 & \lambda_k & 1 & \cdots & 0 \\ \vdots & \vdots & \vdots & \ddots & 1 \\ 0 & 0 & 0 & \cdots & \lambda_k \end{pmatrix}$$
+
+* **Trace of a matrix**: Suppose $A$ is an $n$-by-$n$ matrix. The **trace** of $A$, denoted by $\operatorname{tr} A$, is defined to be the sum of the diagonal entries of $A$.
+  * $\operatorname{tr} AB = \operatorname{tr} BA$
+  * trace of matrix of operator is independent of the choice of basis
+
+* **Trace of an operator**: Suppose $T \in \mathcal{L}(V)$. The **trace** of $T$, denoted by $\operatorname{tr} T$, is defined by
+
+  $$\operatorname{tr} T = \operatorname{tr} M(T, (v_1, \ldots, v_n))$$
+
+  where $(v_1, \ldots, v_n)$ is any basis of $V$.
+
+  * On complex vector space, $\operatorname{tr} T$ equals the sum of the eigenvalues of $T$, counting multiplicities.
+  * On complex vector space, $\operatorname{tr} T$ equals the negative of the coefficient of $z^{n-1}$ in the characteristic polynomial of $T$.
+  * Suppose $V$ is an inner product space, $T \in \mathcal{L}(V)$, and $e_1, \ldots, e_n$ is an orthonormal basis of $V$. Then
+    $$\operatorname{tr} T = \sum_{i=1}^n \langle T e_i, e_i \rangle.$$
+  * $\operatorname{tr} T$ is linear functional and $\operatorname{tr} ST = \operatorname{tr} TS$ for every $S, T \in \mathcal{L}(V)$.
+  * There do not exist operator $S, T \in \mathcal{L}(V)$ such that $ST - TS = I$.
