@@ -211,3 +211,141 @@ This is the last post for keeping my learning notes on key definitions in Learn 
     $$\operatorname{tr} T = \sum_{i=1}^n \langle T e_i, e_i \rangle.$$
   * $\operatorname{tr} T$ is linear functional and $\operatorname{tr} ST = \operatorname{tr} TS$ for every $S, T \in \mathcal{L}(V)$.
   * There do not exist operator $S, T \in \mathcal{L}(V)$ such that $ST - TS = I$.
+
+* **Bilinear form**: A bilinear form on $V$ is a function $\beta : V \times V \to \mathbb{F}$ such that for every $v \in V$, the functions $u \mapsto \beta(u, v)$ and $u \mapsto \beta(v, u)$ are linear.
+  * A bilinear form is not a linear map from $V \times V$ to $\mathbb{F}$, unless $\beta = 0$.
+  * The set of bilinear forms on $V$ is denoted by $V^{(2)}$.
+
+* **Matrix of a bilinear form**: Suppose $\beta$ is a bilinear form on $V$ and $(e_1, \ldots, e_n)$ is a basis of $V$. The **matrix of $\beta$ with respect to $(e_1, \ldots, e_n)$** is the $n$-by-$n$ matrix $M(\beta, (e_1, \ldots, e_n))$ whose $(j,k)$ entry is $\beta(e_j, e_k)$.
+  * $\dim V^{(2)} = (\dim V)^2 = n^2$
+
+* **Change of basis formula**: Suppose $\beta$ is a bilinear form on $V$, $(e_1, \ldots, e_n)$ and $(f_1, \ldots, f_n)$ are bases of $V$. Let
+
+  $$A = M(\beta, (e_1, \ldots, e_n)) \quad \text{and} \quad B = M(\beta, (f_1, \ldots, f_n)).$$
+
+  and $$C = M(I, (e_1, \ldots, e_n), (f_1, \ldots, f_n))$$. Then
+
+  $$A = C^T B C$$
+
+  > 📝 Note
+  > The matrix of a bilinear form is not the same as the matrix of a linear map. But both matrices are defined to compute the transformation from domain to codomain algebraically.
+    * The matrix of a linear map $T \in \mathcal{L}(V, W)$ is defined to compute the transformation of vectors in $V$ to vectors in $W$: $T(v) = M(T)(v)$.
+    * The matrix of a bilinear form $B \in V^{(2)}$ is defined to compute the transformation of a pair of vectors in $V$ to a scalar: $B(u, v) = u^\top M(B) v$.
+
+* **Symmetric bilinear form**: A bilinear form $\beta$ on $V$ is called **symmetric** if $\beta(u, v) = \beta(v, u)$ for every $u, v \in V$. The set of symmetric bilinear forms on $V$ is denoted by $V^{(2)}_{\text{sym}}$.
+  * Symmetric bilinear forms are diagonalizable: there exists a basis of $V$ with respect to which the matrix of $\beta$ is diagonal.
+
+* **Alternating bilinear form**: A bilinear form $\beta$ on $V$ is called **alternating** if $\beta(v, v) = 0$ for every $v \in V$. The set of alternating bilinear forms on $V$ is denoted by $V^{(2)}_{\text{alt}}$.
+  * A bilinear form $\beta$ is alternating if and only if $\beta(u, v) = -\beta(v, u)$ for every $u, v \in V$.
+  * The decomposition of $V^{(2)}$ is $$V^{(2)} = V^{(2)}_{\text{alt}} \oplus V^{(2)}_{\text{sym}}.$$
+
+* **Quadratic form**: A quadratic form on $V$ is a function $q : V \to \mathbb{F}$ such that there exists a bilinear form $\beta$ on $V$ with $q(v) = \beta(v, v)$ for every $v \in V$.
+  * There exists a unique symmetric bilinear form $\beta$ on $V$ such that $q(v) = \beta(v, v)$ for every $v \in V$.
+  * There exists a basis $e_1, \ldots, e_n$ of $V$ and $\lambda_1, \ldots, \lambda_n \in \mathbb{F}$ such that
+
+    $$q(x_1 e_1 + \cdots + x_n e_n) = \lambda_1 x_1^2 + \cdots + \lambda_n x_n^2$$
+
+    for every $x_1, \ldots, x_n \in \mathbb{F}$.
+
+* **Multilinear forms**: For m a positive integer, an m-linear form on $V$ is a function $\beta : V^m \to \mathbb{F}$ that is linear in each slot when the other slots are fixed. This means that for each $j \in \{1, 2, \ldots, m\}$ and for every $v_1, \ldots, v_{j-1}, v_{j+1}, \ldots, v_m \in V$, the function $u \mapsto \beta(v_1, \ldots, v_{j-1}, u, v_{j+1}, \ldots, v_m)$ is linear.
+  * The set of m-linear forms on $V$ is denoted by $V^{(m)}$.
+  * $\dim V^{(m)} = (\dim V)^m = n^m$.
+
+* **Alternating m-linear form**: An m-linear form $\beta$ on $V$ is called **alternating** if $\beta(v_1, \ldots, v_m) = 0$ whenever $v_j = v_k$ for some $j \neq k$. The set of alternating m-linear forms on $V$ is denoted by $V^{(m)}_{\text{alt}}$.
+  * If $\beta$ is an alternating m-linear form on $V$, then $\beta(v_1, \ldots, v_m) = 0$ whenever the vectors $v_1, \ldots, v_m$ are linearly dependent.
+  * If $\dim V < m$, then every alternating m-linear form on $V$ is zero.
+  * Swapping the vectors in any two slots of an alternating m-linear form changes the value of the form by a factor of $-1$.
+
+  * **Permutation**: A permutation of $\{1, 2, \ldots, m\}$ is a list of $(j_1, j_2, \ldots, j_m)$ containing each element of $\{1, 2, \ldots, m\}$ exactly once. The set of all permutations of $\{1, 2, \ldots, m\}$ is denoted by $\operatorname{perm} m$.
+
+* **Sign of a permutation**: The sign of a permutation $(j_1, j_2, \ldots, j_m)$ is defined by
+
+  $$\operatorname{sgn}(j_1, j_2, \ldots, j_m) = (-1)^N$$
+
+  where $N$ is the number of pairs $(k, l)$ with $1 \le k < l \le m$ such that $j_k > j_l$.
+
+  * The sign of a permutation equals $1$ if the permutation is even and equals $-1$ if the permutation is odd.
+  * Swapping two entries in a permutation multiplies the sign of the permutation by $-1$.
+  * For $\beta \in V^{(m)}_{\text{alt}}$ and a permutation $(j_1, j_2, \ldots, j_m)$, we have
+
+    $$\beta(v_{j_1}, v_{j_2}, \ldots, v_{j_m}) = \operatorname{sgn}(j_1, j_2, \ldots, j_m) \beta(v_1, v_2, \ldots, v_m).$$
+
+* **Formula for any alternating m-linear form**: Let $m = \dim V$. Suppose $e_1, \ldots, e_m$ is a basis of $V$ and $v_1, \ldots, v_m \in V$. For each $k \in \{1, 2, \ldots, m\}$, let $b_{k,1}, \ldots, b_{k,m} \in \mathbb{F}$ be such that
+
+  $$v_k = b_{k,1} e_1 + \cdots + b_{k,m} e_m.$$
+
+  Then for any $\beta \in V^{(m)}_{\text{alt}}$, we have
+
+  $$\beta(v_1, \ldots, v_m) = \beta(e_1, \ldots, e_m) \sum_{(j_1, \ldots, j_m) \in \operatorname{perm} m} \operatorname{sgn}(j_1, \ldots, j_m) b_{1, j_1} \cdots b_{m, j_m}.$$
+
+  * $\dim V^{(dim V)}_{\text{alt}} = 1$
+
+* **Determinant of an operator**: Suppose $T \in \mathcal{L}(V)$. The determinant of $T$, denoted by $\det T$, is defined to be the unique number in $\mathbb{F}$ such that
+
+  $$\beta_T = (\det T) \beta$$
+
+  where $\beta_T(v_1, \ldots, v_m) = \beta(Tv_1, \ldots, Tv_m)$ for each list $(v_1, \ldots, v_m)$ of vectors in $V$ and $\beta$ is any nonzero alternating m-linear form on $V$.
+
+  * **Determinant of a matrix**: Suppose $A$ is an $n$-by-$n$ matrix. The determinant of $A$, denoted by $\det A$, is defined by $\det A = \det T_A$ where $T$ is the operator on $\mathbb{F}^n$ whose matrix with respect to the standard basis is $A$.
+  * $\det(v_1, \ldots, v_n)$ is an alternating n-linear form on $\mathbb{F}^n$.
+
+* **Formula for determinant of a matrix**: Suppose $A$ is an $n$-by-$n$ matrix. Then
+
+  $$\det A = \sum_{(j_1, \ldots, j_n) \in \operatorname{perm} n} \operatorname{sgn}(j_1, \ldots, j_n) A_{1, j_1} \cdots A_{n, j_n}.$$
+
+* **Characteristic polynomial**: Suppose $T \in \mathcal{L}(V)$. The characteristic polynomial of $T$ is defined by
+
+  $$p_T(z) = \det(zI - T)$$
+
+  for every $z \in \mathbb{F}$.
+
+  * The characteristic polynomial of $T$ can be written as
+
+    $$z^n - (\operatorname{tr} T) z^{n-1} + \cdots + (-1)^n \det T$$
+
+    where $n = \dim V$ and $\operatorname{tr} T$ is the trace of $T$.
+
+* **Hadamard's inequality**: Suppose $A$ is an $n$-by-$n$ matrix. Let $v_1, \ldots, v_n$ denote the columns of $A$. Then
+
+  $$|\det A| \le \prod_{k=1}^n \|v_k\|.$$
+
+* **Determinant of Vandermonde matrix**: Suppose $x_1, \ldots, x_n$ are scalars. Then the determinant of the Vandermonde matrix $V$ with entries $V_{i,j} = x_i^{j-1}$ for $1 \le i, j \le n$ is given by
+
+  $$\det \begin{pmatrix} 1 & x_1 & x_1^2 & \cdots & x_1^{n-1} \\ 1 & x_2 & x_2^2 & \cdots & x_2^{n-1} \\ \vdots & \vdots & \vdots & \ddots & \vdots \\ 1 & x_n & x_n^2 & \cdots & x_n^{n-1} \end{pmatrix}  = \prod_{1 \le i < j \le n} (x_j - x_i).$$
+
+* **Tensor product**: The tensor product $V \otimes W$ is defined to be the vector space of all bilinear forms on $V' \times W'$, where $V'$ and $W'$ are the dual spaces of $V$ and $W$, respectively. For $v \in V$ and $w \in W$, the tensor product $v \otimes w $ is the element of $V \otimes W$ defined by
+
+  $$(v \otimes w)(\phi, \psi) = \phi(v) \psi(w)$$
+
+  for all $(\phi, \psi) \in V' \times W'$.
+
+  * If $e_1, \ldots, e_m$ is a basis of $V$ and $f_1, \ldots, f_n$ is a basis of $W$, then $\{e_i \otimes f_j \mid 1 \le i \le m, 1 \le j \le n\}$ is a basis of $V \otimes W$.
+  * $\{v \otimes w: (v, w) \in V \times W\} \neq V \otimes W$.
+
+> 📝 Note
+> To understand the tensor product, there are 4 ingredients to keep in mind:
+> 1. The pair $(v, w)$ from $V \times W$ is the **blueprint** to construct the tensor product.
+> 2. The tensor product $v \otimes w$ is a bilinear form (**function**) on $V' \times W'$.
+> 3. The **input** of the bilinear form is any pair $(\phi, \psi)$ from $V' \times W'$.
+> 4. The **output** of the bilinear form is a scalar in $\mathbb{F}$.
+>
+> A pure tensor product $v \otimes w$ corresponds mathematically to the **outer product** of the 2 vectors - $v w^\top$ - which is a matrix with **rank 1**. This matrix is the "core" of the tensor product, that can accept any linear functionals written as linear combinations of the dual basis of $V'$ and $W'$, and produce a scalar output.
+>
+> Not all elements in the tensor product space are pure tensor products. For example, if $v_1, v_2 \in V$ and $w_1, w_2 \in W$, then $v_1 \otimes w_1 + v_2 \otimes w_2$ is an element of $V \otimes W$ that is not a pure tensor product.
+
+* **Bilinear map**: A bilinear map from $V \times W$ to $U$ is a function $\phi : V \times W \to U$ such that for every $v \in V$, the function $w \mapsto \phi(v, w)$ is linear and for every $w \in W$, the function $v \mapsto \phi(v, w)$ is linear.
+
+* **Universal property of tensor product**: Suppose $V, W, U$ are vector spaces and $\phi : V \times W \to U$ is a bilinear map. Then there exists a unique linear map $\Phi : V \otimes W \to U$ such that
+
+  $$\Phi(v \otimes w) = \phi(v, w)$$
+
+  for every $(v, w) \in V \times W$.
+
+  * Conversely, suppose $T: V \otimes W \to U$ is a linear map. There exists a unique bilinear map $$T^\# : V \times W \to U$$ such that
+
+  $$T^\#(v, w) = T(v \otimes w)$$
+
+  for every $(v, w) \in V \times W$.
+
+> 📝 Note
+> The proof of this universal property of tensor product leverages the linear map lemma, for each basis vector $e_i \otimes f_j$ of $V \otimes W$, we can send them to the exact same vector in $U$ that the original bilinear map $\Phi$ would send the pair $(e_i, f_j)$ to.
