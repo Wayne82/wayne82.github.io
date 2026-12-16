@@ -1,0 +1,8 @@
+html[lang="zh"] .post-content p {
+  text-indent: 2em;
+}
+
+html[lang="zh"] .post-content li p,
+html[lang="zh"] .post-content blockquote p {
+  text-indent: 0;
+}
